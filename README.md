@@ -100,13 +100,7 @@ Open [`solar_tracker_wiper/solar_tracker_wiper.ino`](solar_tracker_wiper/solar_t
 
 *(Uses the built-in `Servo` library—no extra third-party libraries required.)*
 
-#### Option B: PlatformIO
-```bash
-pio run -t upload
-pio device monitor -b 115200
-```
-
-#### Option C: Wokwi Simulation
+#### Option B: Wokwi Simulation
 1. Set `#define WOKWI_SIMULATION true` (and `#define LDR_INVERT_READING true` if using Wokwi LDR modules).
 2. Connect potentiometers to `A4` (Dust) and `A5` (Rain), a slide/toggle switch between `D7` and `GND`, an LED on `D8`, 4 LDRs on `A0`–`A3`, 2 servos on `D9`/`D10`, and an A4988 + stepper on `D2`–`D4`.
 3. Flip the `D7` switch ON to start tracking and turn the `A4`/`A5` pots past `600` to trigger a wipe cycle.
@@ -132,9 +126,6 @@ LDR[TL:510 TR:501 BL:503 BR:495] | Servo X:91° Y:90° | Dust:0.31 | Rain:978 | 
 ```text
 dual-axis-solar-tracker-wiper/
 ├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   │   ├── bug_report.md
-│   │   └── feature_request.md
 │   └── workflows/
 │       └── compile.yml          # GitHub Actions Arduino Uno compile check
 ├── docs/
@@ -145,7 +136,6 @@ dual-axis-solar-tracker-wiper/
 ├── .gitignore
 ├── CONTRIBUTING.md
 ├── LICENSE                      # MIT License
-├── platformio.ini               # PlatformIO configuration
 └── README.md
 ```
 

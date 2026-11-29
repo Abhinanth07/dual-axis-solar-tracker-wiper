@@ -125,9 +125,6 @@ LDR[TL:510 TR:501 BL:503 BR:495] | Servo X:91° Y:90° | Dust:0.31 | Rain:978 | 
 
 ```text
 dual-axis-solar-tracker-wiper/
-├── .github/
-│   └── workflows/
-│       └── compile.yml          # GitHub Actions Arduino Uno compile check
 ├── docs/
 │   ├── CALIBRATION.md           # Step-by-step bench testing & threshold tuning
 │   └── WIRING.md                # Full pinout, schematics & power safety notes

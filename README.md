@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Arduino%20Uno-00979D.svg)](solar_tracker_wiper/solar_tracker_wiper.ino)
 
-An Arduino Uno firmware project combining **adaptive dual-axis sun tracking** (4-LDR quad array + 2 servos) with an **automated, non-blocking surface cleaning wiper** (NEMA 17 stepper + A4988 driver) triggered by optical dust and rain sensors. Includes built-in **Wokwi simulation mode** so anyone can test or customize the logic before building physical hardware.
+A GitHub repository for an Engineering Design project (**Group ID 3**) featuring Arduino Uno firmware that combines **adaptive dual-axis sun tracking** (4-LDR quad array + 2 servos) with an **automated, non-blocking surface cleaning wiper** (NEMA 17 stepper + A4988 driver) triggered by optical dust and rain sensors. Includes built-in **Wokwi simulation mode** so anyone can test or customize the logic before building physical hardware.
 
 ---
 
@@ -147,7 +147,7 @@ dual-axis-solar-tracker-wiper/
 
 ## Project Background & Credits
 
-Originated as **ID1050A (2026) — Group 03**: *Automated Solar Panel Cleaning & Sun-Tracking System* (Anant Londhe, Anurag Parjapati, Aditya Shamra, Rithvik Tej Adirala, Abhinanth P, and Ashwin R).
+Originated as an Engineering Design project (**ID1050A (2026) — Group ID 3**): *Automated Solar Panel Cleaning & Sun-Tracking System* (Anant Londhe, Anurag Parjapati, Aditya Shamra, Rithvik Tej Adirala, Abhinanth P, and Ashwin R).
 
 > **Note:** Early project reports explored a single-axis servo + L298N brushed DC motor architecture. This repository implements the upgraded **dual-axis servo tracker + NEMA 17 / A4988 stepper wiper + Sharp dust / MH-RD rain sensor** firmware with Wokwi simulation support.
 

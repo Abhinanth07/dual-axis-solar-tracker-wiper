@@ -57,11 +57,19 @@ Once tracking is verified, wire `A4`, `A5`, `D12`, and the A4988 driver, then se
 | `WIPER_END_PAUSE_MS` | `300` | Pause (ms) at each end before reversing direction. |
 | `WIPER_COOLDOWN_MS` | `5000` | Minimum wait (ms) after parking before another wipe can start. |
 
+With default settings (`2` cycles × (`2 × 100 × 4 ms` + `2 × 300 ms`)), one cleaning trigger takes **2.8 s**, and dust/rain sensors are polled every **250 ms**.
+
 ### Dust & Rain Thresholds
 - **Physical Hardware (`WOKWI_SIMULATION = false`):**
-  - `REAL_DUST_MG_M3_LIMIT = 0.25`: Triggers when Sharp GP2Y1010AU0F density $\ge 0.25\text{ mg/m}^3$. Observe clean-air baseline in the Serial Monitor (`Dust:...`) and adjust above noise floor.
+  - `REAL_DUST_MG_M3_LIMIT = 0.25`: Triggers when Sharp GP2Y1010AU0F density $\ge 0.25\text{ mg/m}^3$ ($V_o \approx 2.06\text{ V}$, ~`422` ADC counts). Observe clean-air baseline in the Serial Monitor (`Dust:...`) and adjust above noise floor.
   - `REAL_RAIN_WET_LIMIT = 500`: Triggers when MH-RD `AO` drops $\le 500$. Place a few water droplets on the sensor plate and adjust if needed.
 - **Wokwi Simulation (`WOKWI_SIMULATION = true`):**
-  - `WOKWI_DUST_THRESHOLD = 600` (potentiometer on `A4`)
-  - `WOKWI_RAIN_THRESHOLD = 600` (potentiometer on `A5`)
+  - `WOKWI_DUST_THRESHOLD = 600` (potentiometer on `A4`, triggers above `600`)
+  - `WOKWI_RAIN_THRESHOLD = 600` (potentiometer on `A5`, triggers above `600`)
   - Toggle switch on `D7` (`INPUT_PULLUP`) must be closed (`LOW`) to enable the system; `D8` illuminates when active.
+
+---
+
+## Step 4: Outdoor Repeatability Check
+
+After completing Wokwi simulation and indoor flashlight bench testing, validate the assembled system outdoors over several days while logging `115200`-baud Serial Monitor output (printed every `500 ms`) to confirm tracking stability and false-trigger immunity.

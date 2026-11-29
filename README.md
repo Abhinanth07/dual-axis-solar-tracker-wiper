@@ -33,12 +33,12 @@ flowchart LR
     LDR["4x LDR Array (A0-A3)"] --> MCU["Arduino Uno"]
     Dust["Sharp GP2Y1010AU0F Dust Sensor (A4, D12)"] --> MCU
     Rain["MH-RD Rain Sensor (A5)"] --> MCU
-    Switch["Master Switch (D7, Wokwi mode)"] --> MCU
+    Switch["ASW-07D-2 Master Switch (D7, Wokwi mode)"] --> MCU
 
     MCU --> ServoX["X-Axis Azimuth Servo (D9)"]
     MCU --> ServoY["Y-Axis Elevation Servo (D10)"]
     MCU --> A4988["A4988 Driver (D2-D4) -> NEMA 17 Wiper"]
-    MCU --> LED["Status LED (D8) & Serial Telemetry"]
+    MCU --> LED["Switch Blue LED (D8) & Serial Telemetry"]
 ```
 
 ---
@@ -56,8 +56,8 @@ flowchart LR
 | A4988 `DIR` | `D2` | `STEPPER_DIR` | Wiper motor direction |
 | A4988 `STEP` | `D3` | `STEPPER_STEP` | Wiper step pulse (`4 ms/step`) |
 | A4988 `ENABLE` | `D4` | `STEPPER_EN` | Active `LOW` (`HIGH` when parked) |
-| Master Toggle Switch | `D7` | `SWITCH_PIN` | `INPUT_PULLUP` (used when `WOKWI_SIMULATION` is `true`) |
-| Status LED | `D8` | `SWITCH_LED` | Active `HIGH` indicator (used in Wokwi mode) |
+| Master Toggle Switch (`ASW-07D-2`) | `D7` | `SWITCH_PIN` | `INPUT_PULLUP`, active `LOW` (used when `WOKWI_SIMULATION` is `true`) |
+| Switch Blue LED | `D8` | `SWITCH_LED` | Active `HIGH` indicator (used in Wokwi mode) |
 | X-Axis (Azimuth / Pan) Servo | `D9` | `SERVO_X_PIN` | `5°`–`175°` soft limits, boots at `90°` |
 | Y-Axis (Elevation / Tilt) Servo | `D10` | `SERVO_Y_PIN` | `15°`–`165°` soft limits, boots at `90°` |
 | Dust Sensor IR LED (`Pin 3`) | `D12` | `DUST_LED_PIN` | Active `LOW` (`320 µs` pulse) |

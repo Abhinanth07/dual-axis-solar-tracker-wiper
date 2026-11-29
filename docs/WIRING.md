@@ -15,8 +15,8 @@ This document details every connection required for the **Dual-Axis Solar Tracke
 | `D2` | `STEPPER_DIR` | Output | A4988 `DIR` | `HIGH` = forward, `LOW` = reverse |
 | `D3` | `STEPPER_STEP` | Output | A4988 `STEP` | 10 µs step pulse |
 | `D4` | `STEPPER_EN` | Output | A4988 `ENABLE` | **Active LOW** (`LOW` = energized, `HIGH` = parked) |
-| `D7` | `SWITCH_PIN` | Input (`INPUT_PULLUP`) | Master Toggle Switch (Wokwi mode) | Active `LOW` when closed to `GND` |
-| `D8` | `SWITCH_LED` | Output | Status LED (Wokwi mode) | `HIGH` when system enabled (use 220 Ω–330 Ω resistor) |
+| `D7` | `SWITCH_PIN` | Input (`INPUT_PULLUP`) | `ASW-07D-2` Master Toggle Switch (Wokwi mode) | Active `LOW` when closed to `GND` |
+| `D8` | `SWITCH_LED` | Output | Switch Blue LED (Wokwi mode) | `HIGH` when system enabled (use 220 Ω–330 Ω resistor) |
 | `D9` | `SERVO_X_PIN` | Output (PWM) | X-Axis Servo (Azimuth / Pan) | Signal wire |
 | `D10` | `SERVO_Y_PIN` | Output (PWM) | Y-Axis Servo (Elevation / Tilt) | Signal wire |
 | `D12` | `DUST_LED_PIN` | Output | Sharp GP2Y1010AU0F Pin 3 (`LED`) | **Active LOW** IR LED pulse |
@@ -108,4 +108,5 @@ Configure the A4988 in **Full-Step Mode** (`MS1`, `MS2`, `MS3` left unconnected 
 
 ### Power Safety Notes
 1. **Do not power both servos and the stepper from the Arduino's onboard 5V regulator.** Use a dedicated **5V / 2A–3A buck converter** (stepped down from the 12V battery) for the servos, and feed `12V` directly to the A4988 `VMOT` pin (and optionally via a switch to Arduino `VIN`).
-2. **Common Ground:** Tie the `GND` of the 12V battery, 5V buck converter, A4988, servos, sensors, and Arduino together.
+2. **Breadboard Separation:** Keep sensors on a dedicated **5V sensor rail (breadboard 2)** and place the servos, master switch, A4988 driver, and NEMA 17 connections on **breadboard 1**.
+3. **Common Ground:** Tie the `GND` of the 12V battery, 5V buck converter, A4988, servos, sensors, and Arduino together.
